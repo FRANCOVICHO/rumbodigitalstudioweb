@@ -53,7 +53,7 @@ export function PlansSection({ plans }: PlansSectionProps) {
           viewport={defaultViewport}
           className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 items-start max-w-5xl mx-auto sm:overflow-x-auto sm:snap-x sm:snap-mandatory"
         >
-          {plans.map((plan, index) => (
+          {plans.map((plan) => (
             <motion.div
               key={plan.id}
               variants={itemVariant}

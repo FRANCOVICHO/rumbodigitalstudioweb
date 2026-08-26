@@ -7,7 +7,6 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { ArrowRight, Sparkles } from "lucide-react";
 import type { HeroConfig } from "@/types";
 import { useMagneticCTA } from "@/hooks/useMagneticCTA";
-import { fadeUpVariant, reducedVariant, defaultViewport } from "@/lib/animations";
 
 interface HeroSectionProps {
   config: HeroConfig;
@@ -24,7 +23,6 @@ const ease = [0.16, 1, 0.3, 1] as const;
 export function HeroSection({ config }: HeroSectionProps) {
   const reduced = useReducedMotion();
   const offset = reduced ? 0 : 20;
-  const itemVariant = reduced ? reducedVariant : fadeUpVariant;
 
   const sectionRef = useRef<HTMLElement>(null);
   const { ref: magnetRef, style: magnetStyle } = useMagneticCTA();
