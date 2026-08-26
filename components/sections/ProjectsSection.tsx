@@ -63,12 +63,6 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
             >
               {/* Screenshot */}
               <div className="relative aspect-[16/10] overflow-hidden bg-[#06060f]">
-                {/* Glass hover overlay — R9.1 */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 glass-panel opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"
-                  style={{ mixBlendMode: "overlay" }}
-                />
                 <Image
                   src={project.imageUrl}
                   alt={`Preview de ${project.name}`}
@@ -81,7 +75,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
 
                 {/* Demo overlay on hover */}
                 {project.demoUrl && (
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-black/40 backdrop-blur-[2px]">
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-black/40 backdrop-blur-[2px] z-20">
                     <Link
                       href={project.demoUrl}
                       target="_blank"
