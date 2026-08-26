@@ -1,7 +1,8 @@
-tod"use client";
+"use client";
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useMagneticCTA } from "@/hooks/useMagneticCTA";
 import { Calculator, Check, ChevronRight, RotateCcw, MessageCircle } from "lucide-react";
 
 const PROJECT_TYPES = [
@@ -71,6 +72,8 @@ const COMPLEXITY_DESC = [
 ];
 
 export function BudgetCalculator() {
+  const { ref: magnetRef, style: magnetStyle } = useMagneticCTA();
+
   const [step, setStep] = useState(0);
   const [projectType, setProjectType] = useState<string | null>(null);
   const [selectedFeatures, setSelectedFeatures] = useState<string[]>([]);
@@ -142,7 +145,7 @@ export function BudgetCalculator() {
   const WHATSAPP_MSG = `Hola! Usé la calculadora de presupuesto en Rumbo Digital Studio. Necesito un "${selectedProject?.label}" con ${selectedPages?.label}${selectedFeatureObjs.length > 0 ? `, con funciones como: ${selectedFeatureObjs.map(f => f.label).join(", ")}` : ""}. Complejidad estimada: ${COMPLEXITY_LABEL[totalComplexity]}. ¿Me podés dar más información?`;
 
   return (
-    <section id="calculadora" className="py-24 bg-background-secondary">
+    <section id="calculadora" className="py-24 bg-background-secondary relative">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -164,7 +167,7 @@ export function BudgetCalculator() {
           </p>
         </motion.div>
 
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-3xl mx-auto glass-panel shadow-glass rounded-2xl p-6 md:p-8">
           <AnimatePresence mode="wait">
             {!showResult ? (
               <motion.div key="steps" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -190,8 +193,11 @@ export function BudgetCalculator() {
                         <button
                           key={pt.id}
                           onClick={() => { setProjectType(pt.id); setStep(1); }}
-                          className="p-5 rounded-2xl border text-left transition-all hover:border-primary-500/70 hover:bg-primary-600/10 border-white/10 bg-white/5 group"
+                          className="relative p-5 rounded-2xl border text-left transition-all hover:border-primary-500/70 hover:bg-primary-600/10 border-white/10 bg-white/5 group"
                         >
+                          {projectType === pt.id && (
+                            <motion.div layoutId="project-selected" className="absolute inset-0 rounded-2xl border-2 border-primary-500/70 bg-primary-600/15" transition={{ type: "spring", stiffness: 300, damping: 30 }} />
+                          )}
                           <span className="text-3xl mb-3 block">{pt.icon}</span>
                           <span className="font-bold text-base block mb-2 group-hover:text-primary-400 transition-colors">{pt.label}</span>
                           <span className="text-xs text-foreground-muted leading-relaxed">{pt.desc}</span>
@@ -226,7 +232,7 @@ export function BudgetCalculator() {
                         );
                       })}
                     </div>
-                    <button onClick={() => setStep(2)} className="w-full py-3 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold transition-all">
+                    <button onClick={() => setStep(2)} className="btn-primary w-full">
                       Continuar →
                     </button>
                   </motion.div>
@@ -241,8 +247,11 @@ export function BudgetCalculator() {
                         <button
                           key={pc.id}
                           onClick={() => { setPageCount(pc.id); setStep(3); }}
-                          className="p-5 rounded-2xl border text-left transition-all hover:border-primary-500/70 hover:bg-primary-600/10 border-white/10 bg-white/5 group"
+                          className="relative p-5 rounded-2xl border text-left transition-all hover:border-primary-500/70 hover:bg-primary-600/10 border-white/10 bg-white/5 group"
                         >
+                          {pageCount === pc.id && (
+                            <motion.div layoutId="page-count-selected" className="absolute inset-0 rounded-2xl border-2 border-primary-500/70 bg-primary-600/15" transition={{ type: "spring", stiffness: 300, damping: 30 }} />
+                          )}
                           <span className="font-bold block mb-1 group-hover:text-primary-400 transition-colors">{pc.label}</span>
                           <span className="text-xs text-foreground-muted">{pc.desc}</span>
                         </button>
@@ -341,17 +350,19 @@ export function BudgetCalculator() {
                 </div>
 
                 <div className="flex gap-3">
-                  <button onClick={reset} className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 font-semibold transition-all text-sm">
+                  <button onClick={reset} className="btn-ghost flex-1 flex items-center justify-center gap-2 text-sm">
                     <RotateCcw className="w-4 h-4" /> Recalcular
                   </button>
-                  <a
-                    href={`https://wa.me/5402920245637?text=${encodeURIComponent(WHATSAPP_MSG)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-green-500 hover:bg-green-600 text-white font-semibold transition-all text-sm"
-                  >
-                    <MessageCircle className="w-4 h-4" /> Consultar precio real
-                  </a>
+                  <motion.div ref={magnetRef} style={magnetStyle} className="flex-1">
+                    <a
+                      href={`https://wa.me/5402920245637?text=${encodeURIComponent(WHATSAPP_MSG)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-green-500 hover:bg-green-600 text-white font-semibold transition-all text-sm"
+                    >
+                      <MessageCircle className="w-4 h-4" /> Consultar precio real
+                    </a>
+                  </motion.div>
                 </div>
               </motion.div>
             )}

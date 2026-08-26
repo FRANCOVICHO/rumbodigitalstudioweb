@@ -1,8 +1,14 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Shield, Zap, RefreshCw, HeadphonesIcon, Check, ArrowRight } from "lucide-react";
 import { formatPrice } from "@/lib/utils";
+import {
+  staggerContainerVariant,
+  fadeUpVariant,
+  reducedVariant,
+  defaultViewport,
+} from "@/lib/animations";
 
 export interface MaintenancePlan {
   id: string;
@@ -26,6 +32,40 @@ export interface StatItem {
   id: string;
   label: string;
 }
+
+export const COMPARATOR_WITHOUT: string[] = [
+  "Sitio desactualizado",
+  "Errores sin corregir",
+  "Sin backups",
+  "Sin soporte técnico",
+  "Contenido viejo",
+];
+
+export const COMPARATOR_WITH: string[] = [
+  "Contenido siempre actualizado",
+  "Errores corregidos rápido",
+  "Backups automáticos diarios",
+  "Soporte humano por WhatsApp",
+  "Sitio optimizado continuamente",
+];
+
+export const STATS: StatItem[] = [
+  { id: "uptime", label: "Uptime garantizado" },
+  { id: "response", label: "Respuesta en 24h" },
+  { id: "backups", label: "Backups diarios" },
+  { id: "support", label: "Soporte incluido" },
+];
+
+export const WHATSAPP_MESSAGES: WhatsAppMessage[] = [
+  {
+    sender: "client",
+    text: "Podés agregar un banner de descuento esta semana?",
+  },
+  {
+    sender: "studio",
+    text: "Ya está publicado! Revisá tu sitio 🚀",
+  },
+];
 
 export const MAINTENANCE_PLANS: MaintenancePlan[] = [
   {
@@ -81,6 +121,10 @@ const benefits = [
 ];
 
 export function MaintenanceSection(): JSX.Element {
+  const reduced = useReducedMotion();
+  const cardVariant = reduced ? reducedVariant : fadeUpVariant;
+  const containerVariant = reduced ? reducedVariant : staggerContainerVariant;
+
   return (
     <section id="mantenimiento" className="relative py-20 md:py-32 bg-black overflow-hidden">
       {/* Ambient */}
@@ -105,18 +149,21 @@ export function MaintenanceSection(): JSX.Element {
           </p>
         </motion.div>
 
-        {/* Benefits grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-14 md:mb-20">
-          {benefits.map((b, i) => {
+        {/* Benefits grid — stagger container */}
+        <motion.div
+          variants={containerVariant}
+          initial="hidden"
+          whileInView="visible"
+          viewport={defaultViewport}
+          className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-14 md:mb-20"
+        >
+          {benefits.map((b) => {
             const Icon = b.icon;
             return (
               <motion.div
                 key={b.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                className="p-4 sm:p-5 rounded-2xl bg-white/[0.03] border border-white/[0.07] text-center"
+                variants={cardVariant}
+                className="card p-4 sm:p-5 rounded-2xl bg-white/[0.03] border border-white/[0.07] text-center hover:shadow-glow-indigo transition-all duration-300"
               >
                 <div className="w-9 h-9 rounded-xl bg-primary-600/15 border border-primary-500/20 flex items-center justify-center mx-auto mb-3">
                   <Icon className="w-4 h-4 text-primary-400" />
@@ -126,18 +173,21 @@ export function MaintenanceSection(): JSX.Element {
               </motion.div>
             );
           })}
-        </div>
+        </motion.div>
 
-        {/* Plans */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 max-w-3xl mx-auto mb-14">
-          {MAINTENANCE_PLANS.map((plan, index) => (
+        {/* Plans — stagger container */}
+        <motion.div
+          variants={containerVariant}
+          initial="hidden"
+          whileInView="visible"
+          viewport={defaultViewport}
+          className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 max-w-3xl mx-auto mb-14"
+        >
+          {MAINTENANCE_PLANS.map((plan) => (
             <motion.div
               key={plan.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.12 }}
-              className={`relative rounded-2xl p-5 sm:p-6 flex flex-col ${
+              variants={cardVariant}
+              className={`card relative rounded-2xl p-5 sm:p-6 flex flex-col hover:shadow-glow-indigo transition-all duration-300 ${
                 plan.highlighted
                   ? "bg-primary-600/[0.12] border border-primary-500/50 shadow-[0_0_50px_rgba(61,82,230,0.15)]"
                   : "bg-white/[0.03] border border-white/[0.07]"
@@ -183,7 +233,7 @@ export function MaintenanceSection(): JSX.Element {
               </a>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
 
         {/* CTA banner */}
         <motion.div

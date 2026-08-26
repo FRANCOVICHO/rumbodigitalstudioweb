@@ -32,6 +32,7 @@ export function Footer() {
 
   return (
     <footer className="bg-black border-t border-white/[0.06]">
+      <div aria-hidden="true" className="h-px w-full bg-gradient-editorial" />
       {/* Main footer */}
       <div className="container mx-auto px-4 sm:px-6 py-12 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
@@ -74,7 +75,7 @@ export function Footer() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-sm text-white/40 hover:text-white transition-colors duration-200 flex items-center gap-1 group justify-center md:justify-start"
+                  className="text-sm text-white/40 hover:text-primary-400 transition-colors duration-200 flex items-center gap-1 group justify-center md:justify-start"
                 >
                   {link.label}
                 </a>

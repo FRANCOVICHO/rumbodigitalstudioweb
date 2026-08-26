@@ -81,6 +81,7 @@ const config: Config = {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
         mono: ["var(--font-geist-mono)", "monospace"],
         display: ["var(--font-inter)", "system-ui", "sans-serif"],
+        bricolage: ["var(--font-bricolage)", "system-ui", "sans-serif"],
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
@@ -90,6 +91,7 @@ const config: Config = {
         "gradient-glass": "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)",
         "gradient-glow": "radial-gradient(ellipse at center, rgba(74,144,226,0.25) 0%, transparent 70%)",
         "gradient-blob": "radial-gradient(circle at 50% 50%, rgba(74,144,226,0.3) 0%, rgba(168,200,248,0.15) 50%, transparent 70%)",
+        "gradient-editorial": "linear-gradient(135deg, rgba(61,82,230,0.12) 0%, rgba(74,144,226,0.06) 50%, transparent 100%)",
       },
       boxShadow: {
         glow: "0 0 20px rgba(74,144,226,0.5)",
@@ -97,8 +99,9 @@ const config: Config = {
         "glow-sm": "0 0 10px rgba(74,144,226,0.4)",
         "glow-cyan": "0 0 20px rgba(74,144,226,0.5)",
         "glow-pink": "0 0 20px rgba(255,0,110,0.5)",
-        glass: "0 8px 32px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06)",
+        glass: "0 8px 32px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06), inset 0 0 0 1px rgba(255,255,255,0.04)",
         "glass-sm": "0 4px 16px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.08)",
+        "glow-indigo": "0 0 40px rgba(61,82,230,0.35), 0 0 80px rgba(61,82,230,0.15)",
         card: "0 4px 24px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.05)",
       },
       backdropBlur: {

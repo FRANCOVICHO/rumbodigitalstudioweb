@@ -1,9 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Check, X, ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Check, X, ArrowRight, Sparkles } from "lucide-react";
 import { formatPrice } from "@/lib/utils";
+import {
+  staggerContainerVariant,
+  scaleInVariant,
+  reducedVariant,
+  defaultViewport,
+} from "@/lib/animations";
 import type { Plan } from "@/types";
 
 interface PlansSectionProps {
@@ -11,112 +17,159 @@ interface PlansSectionProps {
 }
 
 export function PlansSection({ plans }: PlansSectionProps) {
+  const reduced = useReducedMotion();
+  const containerVariant = reduced ? {} : staggerContainerVariant;
+  const itemVariant = reduced ? reducedVariant : scaleInVariant;
+
   return (
-    <section id="planes" className="py-20 md:py-32 bg-[#040408]">
-      <div className="container mx-auto px-4 sm:px-6">
+    <section id="planes" className="py-24 md:py-36 bg-black relative overflow-hidden">
+      {/* Background glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_100%,rgba(61,82,230,0.08),transparent)]" />
+
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
 
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.55 }}
           className="text-center mb-12 md:mb-16"
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-primary-400 mb-3">Precios</p>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight tracking-tight mb-4">
+          <p className="section-label mb-3">Precios</p>
+          <h2 className="font-bricolage section-scale font-bold text-white mb-4">
             Invertí en tu negocio<br className="hidden sm:block" /> con precios claros.
           </h2>
-          <p className="text-white/40 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+          <p className="text-[#64748b] text-sm sm:text-base max-w-md mx-auto leading-[1.7]">
             Sin letra chica. Sin costos ocultos. El precio que ves es el precio que pagás.
           </p>
         </motion.div>
 
-        {/* Plans grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-start max-w-5xl mx-auto">
+        {/* Plans */}
+        <motion.div
+          variants={containerVariant}
+          initial="hidden"
+          whileInView="visible"
+          viewport={defaultViewport}
+          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 items-start max-w-5xl mx-auto sm:overflow-x-auto sm:snap-x sm:snap-mandatory"
+        >
           {plans.map((plan, index) => (
             <motion.div
               key={plan.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className={`relative flex flex-col rounded-2xl p-5 sm:p-6 transition-all duration-300 ${
+              variants={itemVariant}
+              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              className={`relative flex flex-col rounded-2xl overflow-hidden transition-all duration-300 sm:snap-center ${
                 plan.highlighted
-                  ? "bg-primary-600/[0.12] border border-primary-500/50 shadow-[0_0_60px_rgba(61,82,230,0.18)]"
-                  : "bg-white/[0.03] border border-white/[0.07] hover:border-white/[0.13]"
+                  ? "bg-[#080d2a] bg-gradient-editorial shadow-glow-indigo border border-primary-500/50"
+                  : "glass-panel shadow-glass"
               }`}
             >
-              {/* Popular badge */}
-              {plan.badge && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                  <span className="px-3.5 py-1 rounded-full bg-primary-600 text-white text-[11px] font-bold tracking-wide shadow-[0_0_20px_rgba(61,82,230,0.5)]">
-                    {plan.badge}
-                  </span>
+              {/* Background */}
+              {plan.highlighted ? (
+                <div className="absolute inset-0 bg-[#080d2a]">
+                  <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(61,82,230,0.3),transparent)]" />
+                  <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#3d52e6] to-transparent" />
+                </div>
+              ) : (
+                <div className="absolute inset-0 bg-[#0a0a14]">
+                  <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
                 </div>
               )}
 
-              {/* Plan header */}
-              <div className="mb-5 pt-1">
-                <h3 className="text-base font-bold text-white mb-1">{plan.name}</h3>
-                <p className="text-xs text-white/40 leading-relaxed">{plan.description}</p>
-              </div>
+              {/* Content */}
+              <div className="relative p-6 flex flex-col h-full">
 
-              {/* Price */}
-              <div className="mb-6 pb-6 border-b border-white/[0.06]">
-                {plan.price === 0 ? (
-                  <div className="text-2xl font-bold text-primary-400">A consultar</div>
-                ) : (
-                  <div className="flex items-end gap-2">
-                    <div className="text-3xl font-bold text-white">
-                      {formatPrice(plan.price, plan.currency)}
-                    </div>
-                    <div className="text-xs text-white/35 pb-1">/ {plan.period}</div>
+                {/* Popular badge */}
+                {plan.badge && (
+                  <div className="flex items-center gap-1.5 mb-5">
+                    <Sparkles className="w-3 h-3 text-[#7b93f8]" aria-hidden="true" />
+                    <span className="bg-primary/20 px-3 py-1 rounded-full inline-flex">
+                      <span className="section-label">{plan.badge}</span>
+                    </span>
                   </div>
                 )}
+
+                {/* Plan name + desc */}
+                <div className="mb-6 pt-1">
+                  <h3 className="text-lg font-bold text-white mb-1.5">{plan.name}</h3>
+                  <p className="text-[13px] text-[#64748b] leading-relaxed">{plan.description}</p>
+                </div>
+
+                {/* Price */}
+                <div className="mb-6 pb-6 border-b border-white/[0.07]">
+                  {plan.price === 0 ? (
+                    <div>
+                      <div
+                        className="font-bricolage text-5xl font-bold bg-clip-text text-transparent"
+                        style={{ backgroundImage: "linear-gradient(90deg, #ffffff 0%, #c7d7fe 40%, #7b93f8 75%, #4A90E2 100%)" }}
+                      >
+                        A consultar
+                      </div>
+                      <div className="text-[12px] text-[#64748b] mt-1">Presupuesto personalizado</div>
+                    </div>
+                  ) : (
+                    <div>
+                      <div className="flex items-baseline gap-1.5">
+                        <span
+                          className="font-bricolage text-5xl font-bold bg-clip-text text-transparent leading-none"
+                          style={{ backgroundImage: "linear-gradient(90deg, #ffffff 0%, #c7d7fe 40%, #7b93f8 75%, #4A90E2 100%)" }}
+                        >
+                          {formatPrice(plan.price, plan.currency)}
+                        </span>
+                      </div>
+                      <div className="text-[12px] text-[#64748b] mt-1.5">por {plan.period}</div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Features */}
+                <ul className="space-y-3 flex-1 mb-7">
+                  {plan.features.map((feat) => (
+                    <li key={feat} className="flex items-start gap-2.5">
+                      <div className="w-4 h-4 rounded-full bg-[#3d52e6]/20 border border-[#3d52e6]/40 flex items-center justify-center shrink-0 mt-0.5">
+                        <Check className="w-2.5 h-2.5 text-[#7b93f8]" />
+                      </div>
+                      <span className="text-[13px] text-[#94a3b8] leading-snug">{feat}</span>
+                    </li>
+                  ))}
+                  {plan.notIncluded.map((feat) => (
+                    <li key={feat} className="flex items-start gap-2.5">
+                      <div className="w-4 h-4 rounded-full bg-white/[0.04] flex items-center justify-center shrink-0 mt-0.5">
+                        <X className="w-2.5 h-2.5 text-white/25" />
+                      </div>
+                      <span className="text-[13px] text-white/30 leading-snug">{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* CTA */}
+                <Link
+                  href={plan.ctaHref}
+                  className={`group flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl text-sm font-semibold transition-all duration-200 active:scale-[0.98] ${
+                    plan.highlighted
+                      ? "bg-[#3d52e6] hover:bg-[#4d62f0] text-white shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_4px_20px_rgba(61,82,230,0.5)] hover:shadow-[0_4px_28px_rgba(61,82,230,0.7)]"
+                      : "bg-white/[0.07] hover:bg-white/[0.12] border border-white/[0.1] hover:border-white/[0.2] text-white/85 hover:text-white"
+                  }`}
+                >
+                  {plan.ctaLabel}
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" />
+                </Link>
               </div>
-
-              {/* Features */}
-              <ul className="space-y-2.5 flex-1 mb-6">
-                {plan.features.map((feat) => (
-                  <li key={feat} className="flex items-start gap-2.5 text-xs text-white/70">
-                    <Check className="w-3.5 h-3.5 text-primary-400 mt-0.5 shrink-0" />
-                    {feat}
-                  </li>
-                ))}
-                {plan.notIncluded.map((feat) => (
-                  <li key={feat} className="flex items-start gap-2.5 text-xs text-white/25">
-                    <X className="w-3.5 h-3.5 mt-0.5 shrink-0" />
-                    {feat}
-                  </li>
-                ))}
-              </ul>
-
-              {/* CTA */}
-              <Link
-                href={plan.ctaHref}
-                className={`group flex items-center justify-center gap-2 py-3 px-5 rounded-xl text-sm font-semibold transition-all duration-200 ${
-                  plan.highlighted
-                    ? "bg-primary-600 hover:bg-primary-500 text-white shadow-[0_0_20px_rgba(61,82,230,0.4)] hover:shadow-[0_0_30px_rgba(61,82,230,0.6)]"
-                    : "bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] hover:border-white/[0.2] text-white/80 hover:text-white"
-                }`}
-              >
-                {plan.ctaLabel}
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-              </Link>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
 
-        {/* Disclaimer */}
+        {/* Footnote */}
         <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-          className="text-center text-xs text-white/25 mt-8"
+          className="text-center text-[12px] text-[#475569] mt-8"
         >
-          ¿Tenés un proyecto especial? <a href="#contacto" className="text-primary-400 hover:text-primary-300 transition-colors">Hablemos y armamos algo a medida.</a>
+          ¿Proyecto especial?{" "}
+          <a href="#contacto" className="text-[#7b93f8] hover:text-[#a5b8fc] transition-colors underline underline-offset-2">
+            Hablemos y armamos algo a medida.
+          </a>
         </motion.p>
       </div>
     </section>

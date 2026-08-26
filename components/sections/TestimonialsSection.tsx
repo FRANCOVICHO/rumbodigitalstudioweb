@@ -1,9 +1,15 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Star, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import type { Testimonial } from "@/types";
+import {
+  staggerContainerVariant,
+  scaleInVariant,
+  reducedVariant,
+  defaultViewport,
+} from "@/lib/animations";
 
 interface TestimonialsSectionProps {
   testimonials?: Testimonial[];
@@ -13,6 +19,10 @@ export function TestimonialsSection({ testimonials = [] }: TestimonialsSectionPr
   const [current, setCurrent] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const reduced = useReducedMotion();
+  const containerVariant = reduced ? {} : staggerContainerVariant;
+  const itemVariant = reduced ? reducedVariant : scaleInVariant;
 
   const next = useCallback(() => {
     if (testimonials.length > 0) setCurrent(c => (c + 1) % testimonials.length);
@@ -42,12 +52,13 @@ export function TestimonialsSection({ testimonials = [] }: TestimonialsSectionPr
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            variants={containerVariant}
+            initial="hidden"
+            whileInView="visible"
+            viewport={defaultViewport}
             className="max-w-lg mx-auto"
           >
-            <div className="p-8 sm:p-10 rounded-2xl bg-white/[0.03] border border-white/[0.07] text-center space-y-5">
+            <motion.div variants={itemVariant} className="p-8 sm:p-10 rounded-2xl glass-panel text-center space-y-5">
               <div className="flex justify-center gap-1">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="w-5 h-5 text-yellow-400/40" />
@@ -66,7 +77,7 @@ export function TestimonialsSection({ testimonials = [] }: TestimonialsSectionPr
                 Empezar mi proyecto
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>
