@@ -66,7 +66,7 @@ export default async function Home() {
   const faq = faqPB.length > 0 ? faqPB : fallbackData.faq;
 
   return (
-    <>
+    <div className="rumbo-experience">
       <Navbar />
       <main className="overflow-hidden">
         <HeroSection config={heroConfig} />
@@ -80,6 +80,6 @@ export default async function Home() {
         <ContactSection />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

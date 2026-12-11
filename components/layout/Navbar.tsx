@@ -8,7 +8,7 @@ import { Menu, X, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
-  { label: "Proyectos", href: "#proyectos" },
+  { label: "Casos", href: "#proyectos" },
   { label: "Servicios", href: "#servicios" },
   { label: "Planes", href: "#planes" },
   { label: "FAQ", href: "#faq" },
@@ -124,6 +124,8 @@ export function Navbar() {
           onClick={() => setMenuOpen((o) => !o)}
           className="md:hidden p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/[0.06] transition-all"
           aria-label="Menú"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
         >
           <AnimatePresence mode="wait">
             {menuOpen ? (
@@ -147,6 +149,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
+            id="mobile-navigation"
             className="md:hidden bg-black/95 backdrop-blur-2xl border-b border-white/[0.06]"
           >
             <nav className="container mx-auto px-4 sm:px-6 py-4 flex flex-col gap-1">

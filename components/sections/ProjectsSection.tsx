@@ -36,13 +36,13 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
           className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-14 md:mb-16"
         >
           <div>
-            <p className="section-label mb-3">Portafolio</p>
+            <p className="section-label mb-3">Selección de trabajos</p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-[1.1] tracking-[-0.02em]">
-              Resultados que<br />hablan por sí solos.
+              Cada negocio,<br />con su propio rumbo.
             </h2>
           </div>
           <p className="text-[#64748b] text-sm max-w-[260px] md:text-right leading-relaxed">
-            Proyectos reales para negocios reales. Clic en cualquier tarjeta para ver el demo en vivo.
+            Explorá experiencias web hechas para marcas con necesidades distintas. Abrí cada caso para ver su demo.
           </p>
         </motion.div>
 
@@ -58,7 +58,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
             <motion.div
               key={project.id}
               variants={itemVariant}
-              whileHover={{ y: -6 }}
+              whileHover={{ y: -4 }}
               className="group relative card overflow-hidden"
             >
               {/* Screenshot */}

@@ -141,3 +141,333 @@
     will-change: transform;
   }
 }
+
+
+/* ── Rumbo editorial direction ───────────────────────────────────────────── */
+.rumbo-experience {
+  --rd-paper: #f2f0e9;
+  --rd-paper-bright: #fbfaf6;
+  --rd-ink: #171b22;
+  --rd-muted: #606875;
+  --rd-blue: #3157e8;
+  --rd-line: rgba(23, 27, 34, 0.14);
+  background: var(--rd-paper);
+  color: var(--rd-ink);
+}
+
+.rumbo-experience main > section {
+  scroll-margin-top: 5rem;
+}
+
+.rumbo-experience #inicio,
+.rumbo-experience #servicios,
+.rumbo-experience #como-trabajamos,
+.rumbo-experience #mantenimiento,
+.rumbo-experience #testimonios,
+.rumbo-experience #faq {
+  background-color: var(--rd-paper) !important;
+  color: var(--rd-ink);
+}
+
+.rumbo-experience #servicios,
+.rumbo-experience #mantenimiento,
+.rumbo-experience #faq {
+  background-color: var(--rd-paper-bright) !important;
+}
+
+.rumbo-experience #como-trabajamos {
+  background-color: #e9e7df !important;
+}
+
+.rumbo-experience #testimonios {
+  background-color: #e8ecf6 !important;
+}
+
+.rumbo-experience #proyectos,
+.rumbo-experience #planes,
+.rumbo-experience #contacto {
+  background-color: #111923 !important;
+  color: #f7f6f1;
+}
+
+.rumbo-experience #inicio {
+  background-image:
+    radial-gradient(ellipse at 78% 45%, rgba(49, 87, 232, 0.08), transparent 38%),
+    linear-gradient(135deg, #f7f5ee 0%, #f0eee6 100%);
+}
+
+.rumbo-experience .hero-background-glow {
+  background: radial-gradient(ellipse at 50% 0%, rgba(49, 87, 232, 0.08), transparent 72%) !important;
+}
+
+.rumbo-experience .hero-background-glow-secondary {
+  display: none;
+}
+
+.rumbo-experience .hero-background-grid {
+  background-image:
+    linear-gradient(rgba(23, 27, 34, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 27, 34, 0.045) 1px, transparent 1px);
+  background-size: 68px 68px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 88%);
+  pointer-events: none;
+}
+
+.rumbo-experience .hero-background-fade {
+  background: linear-gradient(to bottom, rgba(242, 240, 233, 0.88), transparent) !important;
+}
+
+.rumbo-experience .hero-orbit {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 2%;
+  width: min(42vw, 610px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border: 1px solid rgba(49, 87, 232, 0.16);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.rumbo-experience .hero-orbit::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(23, 27, 34, 0.09);
+  border-radius: 50%;
+}
+
+.rumbo-experience .hero-orbit::after {
+  content: "R / 01";
+  position: absolute;
+  top: 12%;
+  right: 16%;
+  color: var(--rd-blue);
+  font: 600 0.65rem/1 var(--font-inter), sans-serif;
+  letter-spacing: 0.16em;
+}
+
+.rumbo-experience .hero-orbit-marker {
+  position: absolute;
+  top: 14%;
+  right: 23%;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--rd-blue);
+  box-shadow: 0 0 0 6px rgba(49, 87, 232, 0.12);
+}
+
+.rumbo-experience .hero-artwork {
+  padding: clamp(0.65rem, 2vw, 1.15rem);
+  overflow: hidden;
+  border: 1px solid rgba(23, 27, 34, 0.1);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 28px 80px rgba(32, 39, 53, 0.13);
+}
+
+.rumbo-experience .hero-scroll-line {
+  background: linear-gradient(to bottom, rgba(49, 87, 232, 0.78), rgba(49, 87, 232, 0.2), transparent);
+}
+
+.rumbo-experience .section-label {
+  color: var(--rd-blue) !important;
+}
+
+.rumbo-experience #inicio .section-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgba(49, 87, 232, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.rumbo-experience :is(#inicio, #servicios, #como-trabajamos, #mantenimiento, #testimonios, #faq) :is(
+  .text-white,
+  [class~="text-white/90"],
+  [class~="text-white/80"],
+  [class~="text-white/70"],
+  [class~="text-white/60"],
+  [class~="text-white/50"],
+  [class~="text-white/40"],
+  [class~="text-white/35"],
+  [class~="text-white/30"]
+) {
+  color: var(--rd-ink) !important;
+}
+
+.rumbo-experience :is(#inicio, #servicios, #como-trabajamos, #mantenimiento, #testimonios, #faq) :is(
+  [class~="text-[#64748b]"],
+  [class~="text-[#94a3b8]"],
+  [class~="text-[#475569]"]
+) {
+  color: var(--rd-muted) !important;
+}
+
+.rumbo-experience :is(#inicio, #servicios, #como-trabajamos, #mantenimiento, #testimonios, #faq) [class~="text-[#7b93f8]"] {
+  color: var(--rd-blue) !important;
+}
+
+.rumbo-experience :is(#servicios, #como-trabajamos, #mantenimiento, #testimonios, #faq) :is(.card, .glass-panel) {
+  border-color: var(--rd-line) !important;
+  background-color: rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 0 12px 34px rgba(23, 27, 34, 0.055) !important;
+}
+
+.rumbo-experience :is(#servicios, #como-trabajamos, #mantenimiento, #testimonios, #faq) [class~="bg-[#0a0a14]"],
+.rumbo-experience :is(#servicios, #como-trabajamos, #mantenimiento, #testimonios, #faq) [class~="bg-[#06060f]"],
+.rumbo-experience :is(#servicios, #como-trabajamos, #mantenimiento, #testimonios, #faq) [class~="bg-white/[0.03]"],
+.rumbo-experience :is(#servicios, #como-trabajamos, #mantenimiento, #testimonios, #faq) [class~="bg-white/[0.04]"],
+.rumbo-experience :is(#servicios, #como-trabajamos, #mantenimiento, #testimonios, #faq) [class~="bg-white/[0.05]"] {
+  background-color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.rumbo-experience :is(#inicio, #servicios, #como-trabajamos, #mantenimiento, #testimonios, #faq) [class*="border-white/"] {
+  border-color: var(--rd-line) !important;
+}
+
+.rumbo-experience :is(#servicios, #como-trabajamos, #mantenimiento, #testimonios, #faq) [class~="border-[#03030a]"] {
+  border-color: rgba(23, 27, 34, 0.14) !important;
+}
+
+.rumbo-experience #como-trabajamos > .absolute {
+  opacity: 0.55;
+}
+
+.rumbo-experience #como-trabajamos .bg-gradient-to-r {
+  opacity: 0.55;
+}
+
+.rumbo-experience #mantenimiento [class~="text-white/35"],
+.rumbo-experience #mantenimiento [class~="text-white/40"],
+.rumbo-experience #mantenimiento [class~="text-white/50"],
+.rumbo-experience #mantenimiento [class~="text-white/60"] {
+  color: var(--rd-muted) !important;
+}
+
+.rumbo-experience #proyectos .card {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: #18222d;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
+}
+
+.rumbo-experience #proyectos .section-label,
+.rumbo-experience #planes .section-label,
+.rumbo-experience #contacto .section-label {
+  color: #9aabff !important;
+}
+
+.rumbo-experience #planes > .absolute {
+  opacity: 0.72;
+}
+
+.rumbo-experience .btn-primary {
+  background: var(--rd-blue);
+  box-shadow: 0 8px 24px rgba(49, 87, 232, 0.2);
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.rumbo-experience .btn-primary:hover {
+  background: #2647d1;
+  box-shadow: 0 12px 28px rgba(49, 87, 232, 0.28);
+}
+
+.rumbo-experience #inicio .btn-ghost {
+  color: var(--rd-ink);
+  background: rgba(255, 255, 255, 0.62);
+  border-color: rgba(23, 27, 34, 0.16);
+}
+
+.rumbo-experience #inicio .btn-ghost:hover {
+  color: var(--rd-blue);
+  background: #fff;
+  border-color: rgba(49, 87, 232, 0.36);
+}
+
+.rumbo-experience > header {
+  color: var(--rd-ink);
+}
+
+.rumbo-experience > header.bg-transparent {
+  background: rgba(242, 240, 233, 0.72) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.rumbo-experience > header[class~="bg-black/70"] {
+  background: rgba(242, 240, 233, 0.92) !important;
+  border-bottom-color: rgba(23, 27, 34, 0.1);
+  box-shadow: 0 1px 0 rgba(23, 27, 34, 0.04);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.rumbo-experience > header :is(.text-white, [class~="text-white/50"], [class~="text-white/70"], [class~="text-white/90"]) {
+  color: var(--rd-ink) !important;
+}
+
+.rumbo-experience > header [class~="bg-white/[0.07]"] {
+  background: rgba(49, 87, 232, 0.08);
+  border-color: rgba(49, 87, 232, 0.15);
+}
+
+.rumbo-experience > header [class~="bg-black/95"] {
+  background: rgba(247, 245, 238, 0.98);
+  border-color: rgba(23, 27, 34, 0.1);
+}
+
+.rumbo-experience footer {
+  color: #f7f6f1;
+  background: #111923 !important;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.rumbo-experience footer [class~="text-white/20"],
+.rumbo-experience footer [class~="text-white/30"],
+.rumbo-experience footer [class~="text-white/35"],
+.rumbo-experience footer [class~="text-white/40"] {
+  color: rgba(247, 246, 241, 0.58);
+}
+
+.rumbo-experience :is(header, footer) a {
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+@media (max-width: 1023px) {
+  .rumbo-experience .hero-orbit {
+    right: -18%;
+    width: min(66vw, 520px);
+  }
+}
+
+@media (max-width: 640px) {
+  .rumbo-experience .hero-orbit {
+    top: 64%;
+    right: -30%;
+    width: 90vw;
+  }
+
+  .rumbo-experience #inicio .hero-artwork {
+    border-radius: 1.1rem;
+  }
+
+  .rumbo-experience #inicio h1 {
+    font-size: clamp(3.15rem, 13vw, 4.8rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rumbo-experience,
+  .rumbo-experience * {
+    scroll-behavior: auto !important;
+  }
+
+  .rumbo-experience .animate-blob,
+  .rumbo-experience .animate-blob-slow {
+    animation: none !important;
+  }
+}
